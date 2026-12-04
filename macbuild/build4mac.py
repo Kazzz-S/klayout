@@ -1112,8 +1112,9 @@ def Run_Build_Command(config, parameters):
             addLibPath = "/opt/local/lib"
         # Using Homebrew
         elif ModuleQt.upper() in [ 'QT5BREW', 'QT6BREW' ]:
-            addIncPath = "%s/include" % DefaultHomebrewRoot  # defined in "build4mac_env.py"
-            addLibPath = "%s/lib"     % DefaultHomebrewRoot  # -- ditto --
+            # Use the libgit2 keg directly: the shared include dir may hold headers of another Qt major version
+            addIncPath = "%s/opt/libgit2/include" % DefaultHomebrewRoot  # defined in "build4mac_env.py"
+            addLibPath = "%s/opt/libgit2/lib"     % DefaultHomebrewRoot  # -- ditto --
         # Using Anaconda3
         elif ModuleQt.upper() in [ 'QT5ANA3' ]:
             addIncPath = "%s/include" % Ana3VirEnv5

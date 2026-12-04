@@ -121,6 +121,13 @@ equals(HAVE_GIT2, "1") {
 
 # Use the Address Sanitizer for the debug build on Mac
 mac {
+  # libc++ of recent SDKs warns for deployment targets below 11.0 (Qt 5 defaults to 10.13)
+  greaterThan(QT_MAJOR_VERSION, 4) {
+    !versionAtLeast(QMAKE_MACOSX_DEPLOYMENT_TARGET, 11.0) {
+      QMAKE_MACOSX_DEPLOYMENT_TARGET = 11.0
+    }
+  }
+
   USE_ASAN_MAC = $$system(echo $$(MAC_USE_ASAN))
   equals(USE_ASAN_MAC, "1") {
     QMAKE_CXXFLAGS += -fsanitize=address
