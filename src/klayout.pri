@@ -198,6 +198,11 @@ msvc {
       -Wno-strict-aliasing \
       -Wno-deprecated-declarations \
 
+  # Qt framework forwarding headers on macOS use Clang's #include_next.
+  mac:clang {
+    QMAKE_CXXFLAGS_WARN_ON += -Wno-gnu-include-next
+  }
+
   # too noisy on Qt:
   # QMAKE_CXXFLAGS_WARN_ON += \
   #     -Wsign-promo \
